@@ -1,13 +1,13 @@
 # ============================================================
-# Zeta-NetDesk - Zero-Config Smart Launcher & Runtime Manager
+# Zega-NetDesk - Zero-Config Smart Launcher & Runtime Manager
 # ============================================================
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$Host.UI.RawUI.WindowTitle = "Zeta-NetDesk - Remote Desktop & Collaboration Suite"
+$Host.UI.RawUI.WindowTitle = "Zega-NetDesk - Remote Desktop & Collaboration Suite"
 
 Clear-Host
 Write-Host ""
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host "    ZETA-NETDESK - Remote Desktop & Collaboration Station    " -ForegroundColor Yellow
+Write-Host "    ZEGA-NETDESK - Remote Desktop & Collaboration Station    " -ForegroundColor Yellow
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -17,8 +17,8 @@ if ($cmdPath -and (Test-Path $cmdPath)) {
     $scriptDir = Split-Path -Parent $cmdPath
     Set-Location $scriptDir
 } else {
-    # If invoked directly via `irm ... | iex`, store predictably in C:\Users\<Username>\Zeta-NetDesk
-    $dest = Join-Path $env:USERPROFILE "Zeta-NetDesk"
+    # If invoked directly via `irm ... | iex`, store predictably in C:\Users\<Username>\Zega-NetDesk
+    $dest = Join-Path $env:USERPROFILE "Zega-NetDesk"
     if (-not (Test-Path $dest)) {
         New-Item -ItemType Directory -Path $dest -Force | Out-Null
     }
@@ -53,7 +53,7 @@ function Get-JavacExecutable {
 }
 
 # Step 1: Automatic Update Synchronization on Launch
-Write-Host "[1/3] Checking for latest Zeta-NetDesk updates..." -ForegroundColor Cyan
+Write-Host "[1/3] Checking for latest Zega-NetDesk updates..." -ForegroundColor Cyan
 try {
     if (Test-Path ".git") {
         # If running inside a git clone, synchronize via git pull
@@ -63,7 +63,7 @@ try {
         }
     } else {
         # Standalone installation: fast fetch latest code from GitHub
-        $rawBase = "https://raw.githubusercontent.com/M-Owais-Arshad/Zeta-NetDesk/main"
+        $rawBase = "https://raw.githubusercontent.com/M-Owais-Arshad/Zega-NetDesk/main"
         Invoke-WebRequest -Uri "$rawBase/ServerApp.java" -OutFile "ServerApp.java.tmp" -TimeoutSec 4 -UseBasicParsing -ErrorAction Stop
         Invoke-WebRequest -Uri "$rawBase/ClientApp.java" -OutFile "ClientApp.java.tmp" -TimeoutSec 4 -UseBasicParsing -ErrorAction Stop
         Invoke-WebRequest -Uri "$rawBase/run.bat" -OutFile "run.bat.tmp" -TimeoutSec 4 -UseBasicParsing -ErrorAction Stop
@@ -73,7 +73,7 @@ try {
         Move-Item -Path "ClientApp.java.tmp" -Destination "ClientApp.java" -Force
         Move-Item -Path "run.bat.tmp" -Destination "run.bat" -Force
         if (Test-Path "run.ps1.tmp") { Move-Item -Path "run.ps1.tmp" -Destination "run.ps1" -Force }
-        Write-Host "[OK] Zeta-NetDesk updated to latest version from GitHub." -ForegroundColor Green
+        Write-Host "[OK] Zega-NetDesk updated to latest version from GitHub." -ForegroundColor Green
     }
 } catch {
     # If offline or network timeout, proceed with local copy
@@ -233,7 +233,7 @@ while ($true) {
     Write-Host "Select an option to launch:" -ForegroundColor White
     Write-Host "  [1] Launch SERVER      (Host Machine / Control Screen)" -ForegroundColor Yellow
     Write-Host "  [2] Launch CLIENT      (Share Screen & Accept Remote Control)" -ForegroundColor Green
-    Write-Host "  [3] Update Zeta-NetDesk (Pull latest version from GitHub)" -ForegroundColor Cyan
+    Write-Host "  [3] Update Zega-NetDesk (Pull latest version from GitHub)" -ForegroundColor Cyan
     Write-Host "  [4] Exit" -ForegroundColor Gray
     Write-Host ""
     $choice = Read-Host "Enter your choice [1-4]"
@@ -252,7 +252,7 @@ while ($true) {
                 if (Test-Path ".git") {
                     git pull
                 } else {
-                    $rawBase = "https://raw.githubusercontent.com/M-Owais-Arshad/Zeta-NetDesk/main"
+                    $rawBase = "https://raw.githubusercontent.com/M-Owais-Arshad/Zega-NetDesk/main"
                     Invoke-WebRequest -Uri "$rawBase/ServerApp.java" -OutFile "ServerApp.java" -UseBasicParsing
                     Invoke-WebRequest -Uri "$rawBase/ClientApp.java" -OutFile "ClientApp.java" -UseBasicParsing
                     Invoke-WebRequest -Uri "$rawBase/run.bat" -OutFile "run.bat" -UseBasicParsing
@@ -264,10 +264,10 @@ while ($true) {
                 if ($javac) {
                     javac --release 8 -Xlint:-options ServerApp.java ClientApp.java
                     if ($LASTEXITCODE -eq 0) {
-                        Write-Host "[OK] Zeta-NetDesk successfully updated and recompiled!" -ForegroundColor Green
+                        Write-Host "[OK] Zega-NetDesk successfully updated and recompiled!" -ForegroundColor Green
                     }
                 } else {
-                    Write-Host "[OK] Zeta-NetDesk updated. Using universal binaries." -ForegroundColor Green
+                    Write-Host "[OK] Zega-NetDesk updated. Using universal binaries." -ForegroundColor Green
                 }
             } catch {
                 Write-Host "[X] Update failed: $_" -ForegroundColor Red
@@ -275,7 +275,7 @@ while ($true) {
             Write-Host ""
         }
         "4" {
-            Write-Host "Exiting Zeta-NetDesk..." -ForegroundColor Gray
+            Write-Host "Exiting Zega-NetDesk..." -ForegroundColor Gray
             exit 0
         }
         default {

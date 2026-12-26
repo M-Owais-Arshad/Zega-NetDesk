@@ -116,7 +116,7 @@ public class ClientApp extends JFrame {
     private final AtomicBoolean isScreenSharingActive = new AtomicBoolean(false);
 
     public ClientApp() {
-        super("Zeta-NetDesk - Remote Desktop & Full-Duplex Collaboration Station [CLIENT]");
+        super("Zega-NetDesk - Remote Desktop & Full-Duplex Collaboration Station [CLIENT]");
         initHardwareRobot();
         initUI();
         startMetricsEngine();

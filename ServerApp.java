@@ -127,7 +127,7 @@ public class ServerApp extends JFrame {
     private ScheduledExecutorService metricsScheduler;
 
     public ServerApp() {
-        super("Zeta-NetDesk - Remote Desktop & Full-Duplex Collaboration Station [SERVER]");
+        super("Zega-NetDesk - Remote Desktop & Full-Duplex Collaboration Station [SERVER]");
         detectServerIp();
         initUI();
         startServerListeners();
